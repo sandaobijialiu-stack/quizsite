@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>カブトガニクイズ</title>
+</head>
+<body>
+
+<h1>カブトガニクイズ</h1>
+<button onclick="startQuiz()">スタート</button>
+
+<div id="quiz"></div>
+
+<script>
+const quizData = [
+{
+  question: "カブトガニはカニの仲間である",
+  answers: ["○", "×"],
+  correct: "×"
+}
+];
+
+let current = 0;
+
+function startQuiz(){
+  showQuestion();
+}
+
+function showQuestion(){
+  let q = quizData[current];
+  let html = "<h2>" + q.question + "</h2>";
+
+  q.answers.forEach(ans=>{
+    html += `<button onclick="alert('${ans === q.correct ? "正解" : "不正解"}')">${ans}</button>`;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
